@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  < title>Colorimetria Fácil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background: #f7f7f7;
+    }
+    h1 {
+      color: #333;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #ff7aa2;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #ff5f8f;
+    }
+    img {
+      max-width: 80%;
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+    .paleta {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .cor {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Descubra sua Colorimetria</h1>
+  <p>Escolha uma foto e veja um resultado simples:</p>
+
+  <button id="btnFoto">Escolher Foto</button>
+  <input type="file" id="fileInput" accept="image/*" style="display:none;" />
+
+  <div>
+    <img id="preview" src="" alt="" />
+  </div>
+
+  <div id="resultado"></div>
+  <div class="paleta" id="paleta"></div>
+
+  <script>
+    const btnFoto = document.getElementById("btnFoto");
+    const fileInput = document.getElementById("fileInput");
+    const preview = document.getElementById("preview");
+    const resultado = document.getElementById("resultado");
+    const paleta = document.getElementById("paleta");
+
+    btnFoto.addEventListener("click", () => {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        preview.src = e.target.result;
+        analisarCor();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function analisarCor() {
+      // Versão simples: escolhe aleatoriamente quente ou frio
+      const tipos = ["Quente", "Frio"];
+      const tipo = tipos[Math.floor(Math.random() * tipos.length)];
+
+      resultado.innerText = "Seu tom é: " + tipo;
+
+      paleta.innerHTML = "";
+
+      if (tipo === "Quente") {
+        const coresQuentes = ["#FFB703", "#FB8500", "#E63946", "#F4A261"];
+        coresQuentes.forEach(c => {
+          const div = document.createElement("div");
+          div.className = "cor";
+          div.style.backgroundColor = c;
+          paleta.appendChild(div);
+        });
+      } else {
+        const coresFrias = ["#3A86FF", "#8338EC", "#00B4D8", "#90DBF4"];
+        coresFrias.forEach(c => {
+          const div = document.createElement("div");
+          div.className = "cor";
+          div.style.backgroundColor = c;
+          paleta.appendChild(div);
+        });
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+
